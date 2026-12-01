@@ -544,7 +544,7 @@ export default async function PricesPage({ params }: Props) {
                   </a>
 
                   <a
-                    href="https://wa.me/420703695936"
+                    href="https://wa.me/420732827533"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="
