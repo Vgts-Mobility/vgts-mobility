@@ -540,7 +540,7 @@ export default async function PricesPage({ params }: Props) {
                     "
                   >
                     <Phone size={16} />
-                    +420 739 974 155
+                    +420 732 827 533
                   </a>
 
                   <a
