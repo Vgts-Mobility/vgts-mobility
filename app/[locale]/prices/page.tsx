@@ -518,7 +518,7 @@ export default async function PricesPage({ params }: Props) {
                   "
                 >
                   <a
-                    href="tel:+420739974155"
+                    href="tel:+420732827533"
                     className="
                       inline-flex
                       items-center
@@ -773,7 +773,7 @@ export default async function PricesPage({ params }: Props) {
 
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
-                  href="tel:+420739974155"
+                  href="tel:+420732827533"
                   className="
                     inline-flex
                     items-center
