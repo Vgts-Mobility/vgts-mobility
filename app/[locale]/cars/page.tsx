@@ -44,19 +44,18 @@ export default async function CarsPage({
     );
   }
 
-  const sortedCars = [...(cars ?? [])].sort((a, b) => {
-    const order: Record<string, number> = {
-      "В наявності": 0,
-      "Резерв": 1,
-      "В дорозі": 2,
-      "Продано": 3,
-    };
+  const getStatusOrder = (status: string | null) => {
+    const value = status?.trim().toLocaleLowerCase("uk-UA") ?? "";
+    if (value === "в наличии" || value === "в наявності") return 0;
+    if (value === "резерв" || value === "зарезервовано") return 1;
+    if (value === "в дорозі" || value === "na cestě") return 2;
+    if (value === "продано" || value === "prodáno") return 3;
+    return 99;
+  };
 
-    return (
-      (order[a.status ?? "Продано"] ?? 99) -
-      (order[b.status ?? "Продано"] ?? 99)
-    );
-  });
+  const sortedCars = [...(cars ?? [])].sort(
+    (a, b) => getStatusOrder(a.status) - getStatusOrder(b.status)
+  );
 
   return (
     <>
