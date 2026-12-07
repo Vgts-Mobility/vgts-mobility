@@ -20,8 +20,9 @@ export default async function AdminPage() {
     .select("*", { count: "exact", head: true });
 
   const totalCars = cars.length;
-  const availableCars = cars.filter((car) => car.status?.trim().toLowerCase() === "в наявності");
-  const soldCars = cars.filter((car) => car.status?.trim().toLowerCase() === "продано");
+  const normalizeStatus = (status: string | null) => status?.trim().toLocaleLowerCase("uk-UA") ?? "";
+  const availableCars = cars.filter((car) => ["в наличии", "в наявності"].includes(normalizeStatus(car.status)));
+  const soldCars = cars.filter((car) => ["продано", "prodáno"].includes(normalizeStatus(car.status)));
   const totalValue = availableCars.reduce((sum, car) => sum + Number(car.price ?? 0), 0);
   const recentCars = [...cars].slice(0, 5);
 
