@@ -4,8 +4,20 @@ import { Plus } from "lucide-react";
 import CarsTable from "@/app/components/admin/CarsTable";
 import { getCars } from "@/lib/models/cars";
 
+function getStatusOrder(status: string | null) {
+  const value = status?.trim().toLocaleLowerCase("uk-UA") ?? "";
+
+  if (value === "в наличии" || value === "в наявності") return 0;
+  if (value === "резерв" || value === "зарезервовано") return 1;
+  if (value === "в дорозі" || value === "na cestě") return 2;
+  if (value === "продано" || value === "prodáno") return 3;
+
+  return 99;
+}
+
 export default async function AdminCarsPage() {
   const cars = await getCars();
+  const sortedCars = [...cars].sort((a, b) => getStatusOrder(a.status) - getStatusOrder(b.status));
 
   return (
     <div className="space-y-8">
@@ -57,7 +69,7 @@ export default async function AdminCarsPage() {
           <div className="mt-2 text-4xl font-black text-lime-400">
             {
               cars.filter(
-                (c) => c.status === "В наявності"
+                (c) => getStatusOrder(c.status) === 0
               ).length
             }
           </div>
@@ -73,7 +85,7 @@ export default async function AdminCarsPage() {
           <div className="mt-2 text-4xl font-black text-red-400">
             {
               cars.filter(
-                (c) => c.status === "Продано"
+                (c) => getStatusOrder(c.status) === 3
               ).length
             }
           </div>
@@ -82,7 +94,7 @@ export default async function AdminCarsPage() {
 
       </div>
 
-      <CarsTable cars={cars} />
+      <CarsTable cars={sortedCars} />
 
     </div>
   );
